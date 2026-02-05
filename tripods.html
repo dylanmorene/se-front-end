@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tripods - Inventory</title>
+  <link rel="stylesheet" href="viewItems.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-pill">stillhouse</span></div>
+    <div class="side-label">MAIN MENU</div>
+
+    <nav class="side-nav">
+      <a class="side-item" href="#"><span class="side-ic">▦</span><span>Dashboard</span></a>
+      <a class="side-item" href="#"><span class="side-ic">⟳</span><span>Transactions</span></a>
+      <a class="side-item active" href="index.html"><span class="side-ic">📷</span><span>Inventory</span></a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="grid">
+
+      <!-- LEFT -->
+      <section class="left-panel">
+        <div class="left-card">
+
+          <div class="left-head">
+            <div class="left-title">Tripods</div>
+
+            <!-- dropdown menu -->
+            <div class="menu-wrap">
+              <button id="catMenuBtn" class="menu-btn" aria-label="Category menu" type="button">
+                <span class="menu-caret">▾</span>
+              </button>
+
+              <div id="catMenu" class="menu hidden">
+                <button id="addItemBtn" class="menu-item" type="button">
+                  <span class="mi-ic">＋</span>
+                  Add New Item
+                </button>
+
+                <button id="editItemBtn" class="menu-item" type="button">
+                  <span class="mi-ic">✎</span>
+                  Edit Item
+                </button>
+
+                <!-- separator -->
+                <div class="menu-sep"></div>
+
+                <button id="deleteMenuBtn" class="menu-item danger" type="button">
+                  <span class="mi-ic danger-ic">🗑</span>
+                  Delete Item
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="itemList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="right-panel">
+
+        <div class="card big">
+          <div class="card-title">Equipment Information</div>
+
+          <div class="info-grid">
+            <div class="info-col">
+              <div>
+                <div class="k">Unit No.</div>
+                <div class="v" id="unitNo"></div>
+              </div>
+              <div>
+                <div class="k">Brand</div>
+                <div class="v" id="brand"></div>
+              </div>
+              <div>
+                <div class="k">Model</div>
+                <div class="v" id="model"></div>
+              </div>
+              <div>
+                <div class="k">Type</div>
+                <div class="v" id="type"></div>
+              </div>
+            </div>
+
+            <div class="status-wrap">
+              <div class="k">Status</div>
+              <div class="status-pill" id="statusPill"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="stats-grid">
+            <div>
+              <div class="k">Date Purchased</div>
+              <div class="v" id="purchased"></div>
+            </div>
+            <div>
+              <div class="k">Rentals Completed</div>
+              <div class="v" id="completed"></div>
+            </div>
+            <div>
+              <div class="k">Total Days Rented</div>
+              <div class="v" id="daysRented"></div>
+            </div>
+            <div>
+              <div class="k">Rental Price</div>
+              <div class="v" id="price"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+
+          <!-- history -->
+          <div class="card">
+            <div class="card-title">Rental History</div>
+
+            <div class="table">
+              <div class="thead">
+                <div>Days</div>
+                <div>Rental Details</div>
+                <div>Status</div>
+              </div>
+
+              <div id="historyRows" class="tbody"></div>
+            </div>
+          </div>
+
+          <!-- calendar -->
+          <div class="card">
+            <div class="cal-head">
+              <button class="cal-nav" id="prevMonth" type="button">‹</button>
+              <div class="cal-title" id="calTitle"></div>
+              <button class="cal-nav" id="nextMonth" type="button">›</button>
+            </div>
+
+            <div class="cal-dow">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+              <div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+
+            <div id="calDays" class="cal-days"></div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ✅ ADD/EDIT MODAL -->
+<div id="addItemModal" class="modal hidden" aria-hidden="true">
+  <div class="modal-overlay" data-close="true"></div>
+
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addItemTitle">
+    <div class="modal-head">
+      <h3 id="addItemTitle">Add New Tripod</h3>
+      <button class="modal-x" type="button" id="closeAddItemModal" aria-label="Close">✕</button>
+    </div>
+
+    <form id="addItemForm" class="modal-body">
+      <div class="modal-grid">
+
+        <div class="field full">
+          <label>Photo</label>
+
+          <div class="photo-row">
+            <div class="photo-preview" id="photoPreview">
+              <span class="photo-placeholder">No photo</span>
+              <img id="photoPreviewImg" alt="" />
+            </div>
+
+            <div class="photo-actions">
+              <input
+                id="photoInput"
+                name="photo"
+                type="file"
+                accept="image/*"
+                class="photo-input"
+              />
+              <button type="button" class="btn ghost" id="removePhotoBtn">Remove</button>
+
+              <small class="photo-hint">PNG/JPG up to ~1MB recommended</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Unit No.</label>
+          <input name="unitNo" placeholder="e.g. A-3006" required />
+        </div>
+
+        <div class="field">
+          <label>Brand</label>
+          <input name="brand" placeholder="e.g. DJI" required />
+        </div>
+
+        <div class="field">
+          <label>Name (List Title)</label>
+          <input name="name" placeholder="e.g. Rode Wireless GO" required />
+        </div>
+
+        <div class="field">
+          <label>Subtitle (List Sub)</label>
+          <input name="sub" placeholder="e.g. Wireless microphone" required />
+        </div>
+
+        <div class="field">
+          <label>Type</label>
+          <input name="type" placeholder="e.g. Wireless Microphone" required />
+        </div>
+
+        <div class="field">
+          <label>Status</label>
+          <select name="status" required>
+            <option value="">Select status</option>
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+            <option value="Maintenance">Maintenance</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Date Purchased (text)</label>
+          <input name="purchased" placeholder="e.g. October, 2025" required />
+        </div>
+
+        <div class="field">
+          <label>Rental Price (₱ / day)</label>
+          <input name="pricePerDay" type="number" min="0" step="1" placeholder="e.g. 150" required />
+        </div>
+
+      </div>
+
+      <p id="addItemError" class="modal-error" role="alert" aria-live="polite"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="cancelAddItem">Cancel</button>
+        <button type="submit" class="btn primary" id="saveItemBtn">Save Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ✅ DELETE MODAL (select any item) -->
+<div id="deleteModal" class="modal hidden" aria-hidden="true">
+  <div class="modal-overlay" data-close="true"></div>
+
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal-head">
+      <h3 id="deleteTitle">Delete Item</h3>
+      <button class="modal-x" type="button" id="closeDeleteModal" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field">
+        <label>Select item to delete</label>
+        <select id="deleteSelect"></select>
+      </div>
+
+      <p class="modal-warn">
+        This action cannot be undone.
+      </p>
+
+      <p id="deleteError" class="modal-error" role="alert" aria-live="polite"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="cancelDelete">Cancel</button>
+        <button type="button" class="btn danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script src="crud.js"></script>
+<script src="printer.js"></script>
+</body>
+</html>
